@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme">
+    <div class="calculator-container">
+        <main class="calculator" aria-label="Calculator">
+            <header class="calc-header">
+                <button id="theme-toggle" class="icon-btn" aria-label="Toggle theme">
+                    <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                    <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                </button>
+                <button id="history-toggle" class="icon-btn" aria-label="Toggle history panel">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                </button>
+            </header>
+
+            <section class="display" aria-live="polite">
+                <div id="expression-screen" class="expression"></div>
+                <div id="result-screen" class="result">0</div>
+            </section>
+
+            <section class="keypad">
+                <button class="btn action-btn" data-action="clear" aria-label="Clear">C</button>
+                <button class="btn action-btn" data-value="(" aria-label="Open parenthesis">(</button>
+                <button class="btn action-btn" data-value=")" aria-label="Close parenthesis">)</button>
+                <button class="btn operator-btn" data-value="÷" aria-label="Divide">÷</button>
+
+                <button class="btn num-btn" data-value="7">7</button>
+                <button class="btn num-btn" data-value="8">8</button>
+                <button class="btn num-btn" data-value="9">9</button>
+                <button class="btn operator-btn" data-value="×" aria-label="Multiply">×</button>
+
+                <button class="btn num-btn" data-value="4">4</button>
+                <button class="btn num-btn" data-value="5">5</button>
+                <button class="btn num-btn" data-value="6">6</button>
+                <button class="btn operator-btn" data-value="-" aria-label="Subtract">-</button>
+
+                <button class="btn num-btn" data-value="1">1</button>
+                <button class="btn num-btn" data-value="2">2</button>
+                <button class="btn num-btn" data-value="3">3</button>
+                <button class="btn operator-btn" data-value="+" aria-label="Add">+</button>
+
+                <button class="btn action-btn" data-value="%" aria-label="Percentage">%</button>
+                <button class="btn num-btn" data-value="0">0</button>
+                <button class="btn num-btn" data-value=".">.</button>
+                <button class="btn operator-btn" data-action="backspace" aria-label="Backspace">⌫</button>
+
+                <button class="btn equals-btn" data-action="calculate" aria-label="Equals">=</button>
+            </section>
+        </main>
+
+        <aside id="history-panel" class="history-panel" aria-label="Calculation History">
+            <div class="history-header">
+                <h3>History</h3>
+                <button id="clear-history" class="text-btn">Clear</button>
+            </div>
+            <ul id="history-list" class="history-list">
+                <li class="empty-msg">No history yet</li>
+            </ul>
+        </aside>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

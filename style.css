@@ -1,0 +1,288 @@
+/* Custom properties for easy theme management */
+:root {
+    --bg-gradient: linear-gradient(135deg, #1e1e2f, #111119);
+    --calc-bg: #1c1c24;
+    --display-text: #ffffff;
+    --text-secondary: #8a8a9d;
+    --btn-num-bg: #2a2a36;
+    --btn-num-text: #ffffff;
+    --btn-action-bg: #3b3b4f;
+    --btn-action-text: #a5a5ff;
+    --btn-operator-bg: #4d4dff;
+    --btn-operator-text: #ffffff;
+    --btn-equals-bg: #00cc66;
+    --btn-equals-text: #ffffff;
+    --shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+    --panel-bg: rgba(28, 28, 36, 0.95);
+    --transition-speed: 0.25s;
+}
+
+/* Light Theme Variables */
+body.light-theme {
+    --bg-gradient: linear-gradient(135deg, #f0f2f5, #e4e7eb);
+    --calc-bg: #ffffff;
+    --display-text: #1c1c24;
+    --text-secondary: #75758a;
+    --btn-num-bg: #f1f3f6;
+    --btn-num-text: #1c1c24;
+    --btn-action-bg: #e2e6ea;
+    --btn-action-text: #4d4dff;
+    --btn-operator-bg: #4d4dff;
+    --btn-operator-text: #ffffff;
+    --btn-equals-bg: #00cc66;
+    --btn-equals-text: #ffffff;
+    --shadow: 0 12px 40px rgba(0, 0, 0, 0.1);
+    --panel-bg: rgba(255, 255, 255, 0.95);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--bg-gradient);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    transition: background var(--transition-speed);
+}
+
+/* Container managing layout grid for calculator + history panel */
+.calculator-container {
+    display: grid;
+    grid-template-columns: 360px;
+    position: relative;
+    box-shadow: var(--shadow);
+    border-radius: 24px;
+    overflow: hidden;
+}
+
+.calculator {
+    background: var(--calc-bg);
+    padding: 24px;
+    width: 100%;
+    z-index: 2;
+    transition: background var(--transition-speed);
+}
+
+/* Header Utilities */
+.calc-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.icon-btn {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    color: var(--text-secondary);
+    padding: 8px;
+    border-radius: 50%;
+    transition: background 0.2s, color 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.icon-btn svg {
+    width: 20px;
+    height: 20px;
+}
+
+.icon-btn:hover {
+    background: var(--btn-action-bg);
+    color: var(--display-text);
+}
+
+/* Theme Toggle Custom Visibility logic */
+body.dark-theme .sun-icon { display: block; }
+body.dark-theme .moon-icon { display: none; }
+body.light-theme .sun-icon { display: none; }
+body.light-theme .moon-icon { display: block; }
+
+/* Display Architecture */
+.display {
+    min-height: 110px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-end;
+    word-break: break-all;
+    margin-bottom: 24px;
+    padding: 10px;
+}
+
+.expression {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    min-height: 1.5rem;
+    margin-bottom: 6px;
+    text-align: right;
+}
+
+.result {
+    font-size: 2.5rem;
+    font-weight: 600;
+    color: var(--display-text);
+    text-align: right;
+    width: 100%;
+}
+
+/* Keypad Layout Grid */
+.keypad {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.btn {
+    border: none;
+    outline: none;
+    height: 64px;
+    border-radius: 18px;
+    font-size: 1.35rem;
+    font-weight: 500;
+    cursor: pointer;
+    user-select: none;
+    transition: transform 0.08s ease, background-color var(--transition-speed);
+}
+
+.btn:active {
+    transform: scale(0.92);
+}
+
+.btn:focus-visible {
+    outline: 3px solid var(--btn-operator-bg);
+    outline-offset: 2px;
+}
+
+/* Button Theming variants */
+.num-btn {
+    background: var(--btn-num-bg);
+    color: var(--btn-num-text);
+}
+.num-btn:hover { filter: brightness(1.15); }
+
+.action-btn {
+    background: var(--btn-action-bg);
+    color: var(--btn-action-text);
+}
+.action-btn:hover { filter: brightness(1.1); }
+
+.operator-btn {
+    background: var(--btn-operator-bg);
+    color: var(--btn-operator-text);
+}
+.operator-btn:hover { filter: brightness(1.15); }
+
+.equals-btn {
+    grid-column: span 4;
+    background: var(--btn-equals-bg);
+    color: var(--btn-equals-text);
+    font-size: 1.6rem;
+    height: 56px;
+    border-radius: 14px;
+    margin-top: 4px;
+}
+.equals-btn:hover { filter: brightness(1.1); }
+
+/* History Panel Styling */
+.history-panel {
+    background: var(--panel-bg);
+    backdrop-filter: blur(10px);
+    position: absolute;
+    top: 0;
+    right: -100%;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    transition: right 0.3s cubic-bezier(0.16, 1, 0.3, 1), background-color var(--transition-speed);
+}
+
+.history-panel.open {
+    right: 0;
+    z-index: 3;
+}
+
+.history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    color: var(--display-text);
+}
+
+.text-btn {
+    background: transparent;
+    border: none;
+    color: var(--btn-action-text);
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+.text-btn:hover { text-decoration: underline; }
+
+.history-list {
+    list-style: none;
+    overflow-y: auto;
+    flex-grow: 1;
+}
+
+.history-item {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--btn-action-bg);
+    text-align: right;
+    cursor: pointer;
+}
+
+.history-item .hist-expr {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    margin-bottom: 4px;
+}
+
+.history-item .hist-res {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--display-text);
+}
+
+.empty-msg {
+    color: var(--text-secondary);
+    text-align: center;
+    margin-top: 40px;
+    font-style: italic;
+}
+
+/* Desktop Expansion: If viewport permits, pin history alongside calculator instead of slide-over overlay */
+@media (min-width: 768px) {
+    .calculator-container {
+        grid-template-columns: 360px 0px;
+        transition: grid-template-columns 0.3s ease;
+    }
+    .calculator-container.has-history {
+        grid-template-columns: 360px 320px;
+    }
+    .history-panel {
+        position: relative;
+        right: auto;
+        border-left: 1px solid var(--btn-action-bg);
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.2s ease, visibility 0.2s ease;
+    }
+    .calculator-container.has-history .history-panel {
+        opacity: 1;
+        visibility: visible;
+        z-index: 1;
+    }
+}
